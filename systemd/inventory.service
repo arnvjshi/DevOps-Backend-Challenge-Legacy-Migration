@@ -1,0 +1,16 @@
+[Unit]
+Description=Inventory FastAPI service
+After=network.target
+
+[Service]
+Type=simple
+# Update the following ExecStart to point to your virtualenv's uvicorn binary
+# e.g. ExecStart=/home/ubuntu/.venv/inventory/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+ExecStart=/usr/bin/env uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+User=www-data
+Group=www-data
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
