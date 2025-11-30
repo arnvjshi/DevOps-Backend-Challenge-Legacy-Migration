@@ -112,7 +112,6 @@ docker-compose up --build -d
 curl -s http://127.0.0.1:4040/api/tunnels | jq -r '.tunnels[0].public_url'
 ```
 
-- Use the returned URL like `https://xxxxx.ngrok.io/api/products` for public access and capture your screenshots.
 
 
 Submission checklist:
@@ -121,9 +120,6 @@ Submission checklist:
 - `systemd/inventory.service` (included, update ExecStart before enabling).
 - `screenshots/db_proof.png`, `logic_proof.png`, `service_status.png`, `browser_proof.png` placed in `screenshots/`.
 
-If you want, I can also:
-- Run a quick unit test script (requires you to run the service),
-- Help prepare commands to capture the required screenshots.
 
 ## Screenshots (place images in `screenshots/`)
 
@@ -133,7 +129,6 @@ Add the following images to the `screenshots/` folder. Each image is referenced 
 
 	![DB Proof](screenshots/db_proof.png)
 
-	- Capture: Run the SQL JOIN query in pgAdmin or `psql` and screenshot the results.
 	- SQL to run:
 
 		```sql
@@ -148,7 +143,7 @@ Add the following images to the `screenshots/` folder. Each image is referenced 
 
 	![Logic Proof](screenshots/logic_proof.png)
 
-	- Capture: POST an order to the API and screenshot the JSON response showing `total_price`.
+
 	- Example (replace with your public ngrok URL if using tunneling):
 
 		```bash
@@ -161,18 +156,15 @@ Add the following images to the `screenshots/` folder. Each image is referenced 
 
 	![Service Status](screenshots/service_status.png)
 
-	- Capture: `systemctl status inventory.service` (if using systemd) OR `docker-compose ps` showing the services running. Screenshot the terminal output.
 
 - `screenshots/browser_proof.png`
 
 	![Browser Proof](screenshots/browser_proof.png)
 
-	- Capture: Open the public ngrok URL or `http://localhost/api/products` in a browser and screenshot the JSON output or page.
 
 - `screenshots/docker_stack.png`
 
 	![Docker Stack](screenshots/docker_stack.png)
 
-	- Capture: `docker-compose ps` or `docker ps` showing `db`, `pgadmin`, `app`, and `nginx` running. Screenshot the terminal output.
 
 
